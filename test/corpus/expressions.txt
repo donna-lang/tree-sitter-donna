@@ -1,0 +1,25 @@
+==================
+Function call expression
+==================
+
+pub fn main() -> Nil:
+  echo digit_char(n)
+
+---
+
+(source_file
+  (function_declaration
+    (visibility
+      (pub_keyword))
+    keyword: (fn_keyword)
+    name: (identifier)
+    parameters: (parameters)
+    return_type: (type_identifier)
+    body: (block
+      (echo_statement
+        (builtin_keyword)
+        value: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            (argument
+              value: (identifier))))))))

@@ -1,0 +1,33 @@
+{
+  "grammars": [
+    {
+      "name": "donna",
+      "camelcase": "Donna",
+      "scope": "source.donna",
+      "path": ".",
+      "file-types": ["donna"],
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "^donna$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for the Donna programming language",
+    "authors": [
+      {
+        "name": "Donna Language"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/donna-lang/tree-sitter-donna"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "node": true,
+    "rust": true
+  }
+}

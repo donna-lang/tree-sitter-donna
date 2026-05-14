@@ -1,0 +1,116 @@
+==================
+Nested case arm blocks
+==================
+
+fn scan_ident(src: String, pos: Int) -> Int:
+  case pos >= string.length(src):
+    True -> pos
+    False ->
+      case string.char_str(src, pos):
+        "_" -> scan_ident(src, pos + 1)
+        ch ->
+          case is_alnum_code(string.char_at(ch, 0)):
+            True -> scan_ident(src, pos + 1)
+            False -> pos
+
+fn resolve_keyword(name: String) -> token.Token:
+  todo "later"
+
+---
+
+(source_file
+  (function_declaration
+    keyword: (fn_keyword)
+    name: (identifier)
+    parameters: (parameters
+      (parameter
+        name: (identifier)
+        type: (type_identifier))
+      (parameter
+        name: (identifier)
+        type: (type_identifier)))
+    return_type: (type_identifier)
+    body: (block
+      (case_expression
+        keyword: (case_keyword)
+        subject: (binary_expression
+          left: (identifier)
+          right: (call_expression
+            function: (qualified_identifier
+              module: (identifier)
+              name: (identifier))
+            arguments: (arguments
+              (argument
+                value: (identifier)))))
+        arm: (case_arm
+          pattern: (boolean)
+          value: (identifier))
+        arm: (case_arm_block
+          pattern: (boolean)
+          (case_expression
+            keyword: (case_keyword)
+            subject: (call_expression
+              function: (qualified_identifier
+                module: (identifier)
+                name: (identifier))
+              arguments: (arguments
+                (argument
+                  value: (identifier))
+                (argument
+                  value: (identifier))))
+            arm: (case_arm
+              pattern: (string)
+              value: (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  (argument
+                    value: (identifier))
+                  (argument
+                    value: (binary_expression
+                      left: (identifier)
+                      right: (integer))))))
+            arm: (case_arm_block
+              pattern: (identifier)
+              (case_expression
+                keyword: (case_keyword)
+                subject: (call_expression
+                  function: (identifier)
+                  arguments: (arguments
+                    (argument
+                      value: (call_expression
+                        function: (qualified_identifier
+                          module: (identifier)
+                          name: (identifier))
+                        arguments: (arguments
+                          (argument
+                            value: (identifier))
+                          (argument
+                            value: (integer)))))))
+                arm: (case_arm
+                  pattern: (boolean)
+                  value: (call_expression
+                    function: (identifier)
+                    arguments: (arguments
+                      (argument
+                        value: (identifier))
+                      (argument
+                        value: (binary_expression
+                          left: (identifier)
+                          right: (integer))))))
+                arm: (case_arm
+                  pattern: (boolean)
+                  value: (identifier)))))))))
+  (function_declaration
+    keyword: (fn_keyword)
+    name: (identifier)
+    parameters: (parameters
+      (parameter
+        name: (identifier)
+        type: (type_identifier)))
+    return_type: (qualified_type
+      (identifier)
+      (type_identifier))
+    body: (block
+      (todo_statement
+        (builtin_keyword)
+        message: (string)))))

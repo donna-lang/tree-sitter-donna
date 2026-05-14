@@ -1,0 +1,101 @@
+==================
+Imports and constants
+==================
+
+//// Demo module.
+
+import donna/string
+import donna/list as list
+
+pub const answer: Int = 42
+
+---
+
+(source_file
+  (module_comment)
+  (import_statement
+    keyword: (import_keyword)
+    module: (module_path
+      (identifier)
+      (identifier)))
+  (import_statement
+    keyword: (import_keyword)
+    module: (module_path
+      (identifier)
+      (identifier))
+    as: (as_keyword)
+    alias: (identifier))
+  (constant_declaration
+    (visibility
+      (pub_keyword))
+    keyword: (const_keyword)
+    name: (identifier)
+    type: (type_identifier)
+    value: (integer)))
+
+==================
+Function
+==================
+
+pub fn greet(name: String) -> String:
+  "Hello " <> name
+
+---
+
+(source_file
+  (function_declaration
+    (visibility
+      (pub_keyword))
+    keyword: (fn_keyword)
+    name: (identifier)
+    parameters: (parameters
+      (parameter
+        name: (identifier)
+        type: (type_identifier)))
+    return_type: (type_identifier)
+    body: (block
+      (binary_expression
+        left: (string)
+        right: (identifier)))))
+
+==================
+Call and lambda
+==================
+
+pub fn main() -> Nil:
+  echo list.map(["Nikolas", "Donna"], fn(name: String) -> greet(name))
+
+---
+
+(source_file
+  (function_declaration
+    (visibility
+      (pub_keyword))
+    keyword: (fn_keyword)
+    name: (identifier)
+    parameters: (parameters)
+    return_type: (type_identifier)
+    body: (block
+      (echo_statement
+        (builtin_keyword)
+        value: (call_expression
+          function: (qualified_identifier
+            module: (identifier)
+            name: (identifier))
+          arguments: (arguments
+            (argument
+              value: (list
+                (string)
+                (string)))
+            (argument
+              value: (lambda_expression
+                keyword: (fn_keyword)
+                parameters: (parameters
+                  (parameter
+                    name: (identifier)
+                    type: (type_identifier)))
+                body: (call_expression
+                  function: (identifier)
+                  arguments: (arguments
+                    (argument
+                      value: (identifier))))))))))))

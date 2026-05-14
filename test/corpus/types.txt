@@ -1,0 +1,64 @@
+==================
+Record style constructors
+==================
+
+pub type Pattern:
+  PWild(location.Span)
+  PDiscard(String, location.Span)
+  PList(List(Pattern), option.Option(String), location.Span)
+  PCons(option.Option(String), String, List(Pattern), location.Span)
+
+---
+
+(source_file
+  (type_declaration
+    (visibility
+      (pub_keyword))
+    keyword: (type_keyword)
+    name: (type_identifier)
+    constructor: (constructor_declaration
+      name: (constructor)
+      (constructor_field
+        type: (qualified_type
+          (identifier)
+          (type_identifier))))
+    constructor: (constructor_declaration
+      name: (constructor)
+      (constructor_field
+        type: (type_identifier))
+      (constructor_field
+        type: (qualified_type
+          (identifier)
+          (type_identifier))))
+    constructor: (constructor_declaration
+      name: (constructor)
+      (constructor_field
+        type: (generic_type
+          (type_identifier)
+          (type_identifier)))
+      (constructor_field
+        type: (qualified_generic_type
+          (identifier)
+          (type_identifier)
+          (type_identifier)))
+      (constructor_field
+        type: (qualified_type
+          (identifier)
+          (type_identifier))))
+    constructor: (constructor_declaration
+      name: (constructor)
+      (constructor_field
+        type: (qualified_generic_type
+          (identifier)
+          (type_identifier)
+          (type_identifier)))
+      (constructor_field
+        type: (type_identifier))
+      (constructor_field
+        type: (generic_type
+          (type_identifier)
+          (type_identifier)))
+      (constructor_field
+        type: (qualified_type
+          (identifier)
+          (type_identifier))))))

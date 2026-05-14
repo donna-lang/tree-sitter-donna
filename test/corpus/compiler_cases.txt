@@ -1,0 +1,198 @@
+==================
+Token to string case
+==================
+
+pub fn to_string(tok: Token) -> String:
+  case tok:
+    TokInt(v) -> "Int(" <> v <> ")"
+    TokFloat(v) -> "Float(" <> v <> ")"
+    TokString(v) -> "String(\"" <> v <> "\")"
+    TokBool(True) -> "Bool(True)"
+    TokBool(False) -> "Bool(False)"
+    TokAt -> "@"
+    TokArrow -> "->"
+    TokLtGt -> "<>"
+    TokEof -> "Eof"
+
+pub fn second() -> Nil:
+  echo "second function"
+
+---
+
+(source_file
+  (function_declaration
+    (visibility
+      (pub_keyword))
+    keyword: (fn_keyword)
+    name: (identifier)
+    parameters: (parameters
+      (parameter
+        name: (identifier)
+        type: (type_identifier)))
+    return_type: (type_identifier)
+    body: (block
+      (case_expression
+        keyword: (case_keyword)
+        subject: (identifier)
+        arm: (case_arm
+          pattern: (constructor_pattern
+            (constructor)
+            (identifier))
+          value: (binary_expression
+            left: (binary_expression
+              left: (string)
+              right: (identifier))
+            right: (string)))
+        arm: (case_arm
+          pattern: (constructor_pattern
+            (constructor)
+            (identifier))
+          value: (binary_expression
+            left: (binary_expression
+              left: (string)
+              right: (identifier))
+            right: (string)))
+        arm: (case_arm
+          pattern: (constructor_pattern
+            (constructor)
+            (identifier))
+          value: (binary_expression
+            left: (binary_expression
+              left: (string)
+              right: (identifier))
+            right: (string)))
+        arm: (case_arm
+          pattern: (constructor_pattern
+            (constructor)
+            (boolean))
+          value: (string))
+        arm: (case_arm
+          pattern: (constructor_pattern
+            (constructor)
+            (boolean))
+          value: (string))
+        arm: (case_arm
+          pattern: (constructor_pattern
+            (constructor))
+          value: (string))
+        arm: (case_arm
+          pattern: (constructor_pattern
+            (constructor))
+          value: (string))
+        arm: (case_arm
+          pattern: (constructor_pattern
+            (constructor))
+          value: (string))
+        arm: (case_arm
+          pattern: (constructor_pattern
+            (constructor))
+          value: (string)))))
+  (function_declaration
+    (visibility
+      (pub_keyword))
+    keyword: (fn_keyword)
+    name: (identifier)
+    parameters: (parameters)
+    return_type: (type_identifier)
+    body: (block
+      (echo_statement
+        (builtin_keyword)
+        value: (string)))))
+
+==================
+Parser style function
+==================
+
+pub fn parse_const(
+  ps: List(#(token.Token, location.Span))
+) -> parse_result.ParseResult(ast.Const):
+  case ps:
+    [#(token.TokConst, sp), #(token.TokName(name), _), ..rest] ->
+      parse_result.POk(ast.Const(name, sp), rest)
+    [] ->
+      parse_result.PErr(error.ParseUnexpectedEof("const", location.zero("unknown")))
+
+---
+
+(source_file
+  (function_declaration
+    (visibility
+      (pub_keyword))
+    (fn_keyword)
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (generic_type
+          (type_identifier)
+          (tuple_type
+            (qualified_type
+              (identifier)
+              (type_identifier))
+            (qualified_type
+              (identifier)
+              (type_identifier))))))
+    (qualified_generic_type
+      (identifier)
+      (type_identifier)
+      (qualified_type
+        (identifier)
+        (type_identifier)))
+    (block
+      (case_expression
+        (case_keyword)
+        (identifier)
+        (case_arm_block
+          (list_pattern
+            (tuple_pattern
+              (qualified_constructor_pattern
+                (identifier)
+                (constructor))
+              (identifier))
+            (tuple_pattern
+              (qualified_constructor_pattern
+                (identifier)
+                (constructor)
+                (identifier))
+              (discard))
+            (identifier))
+          (call_expression
+            (qualified_constructor
+              (identifier)
+              (constructor))
+            (arguments
+              (argument
+                (call_expression
+                  (qualified_constructor
+                    (identifier)
+                    (constructor))
+                  (arguments
+                    (argument
+                      (identifier))
+                    (argument
+                      (identifier)))))
+              (argument
+                (identifier)))))
+        (case_arm_block
+          (list_pattern)
+          (call_expression
+            (qualified_constructor
+              (identifier)
+              (constructor))
+            (arguments
+              (argument
+                (call_expression
+                  (qualified_constructor
+                    (identifier)
+                    (constructor))
+                  (arguments
+                    (argument
+                      (string))
+                    (argument
+                      (call_expression
+                        (qualified_identifier
+                          (identifier)
+                          (identifier))
+                        (arguments
+                          (argument
+                            (string)))))))))))))))
